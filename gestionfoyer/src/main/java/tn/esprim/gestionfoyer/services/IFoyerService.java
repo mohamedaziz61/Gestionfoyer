@@ -1,0 +1,14 @@
+package tn.esprim.gestionfoyer.services;
+
+import tn.esprim.gestionfoyer.entities.Foyer;
+
+import java.util.List;
+
+public interface IFoyerService extends IService<Foyer, Long> {
+    List<Foyer> retrieveAllFoyers();
+    Foyer retrieveFoyer(Long foyerId);
+    Foyer addFoyer(Foyer f);
+    void removeFoyer(Long foyerId);
+    Foyer modifyFoyer(Foyer foyer);
+    List<Foyer> findByNomFoyer(String nomFoyer);
+}
