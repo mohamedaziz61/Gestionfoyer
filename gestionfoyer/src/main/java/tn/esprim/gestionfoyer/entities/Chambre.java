@@ -1,29 +1,27 @@
 package tn.esprim.gestionfoyer.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.io.Serializable;
+import java.util.List;
 
-@Entity
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
-
+@Entity
 public class Chambre implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idChambre;
-
-    private Long numeroChambre ;
-
+    private long idChambre;
+    private long numeroChambre;
     @Enumerated(EnumType.STRING)
     private TypeChambre typeC;
-
     @ManyToOne
     private Bloc bloc;
-    @ManyToOne(cascade = CascadeType.ALL ,fetch=FetchType.EAGER)
-    Reservation reservetion;
+    @JsonIgnore
+    @OneToMany(mappedBy = "chambre")
+    private List<Reservation> reservations;
+
 }

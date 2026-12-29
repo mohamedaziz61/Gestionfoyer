@@ -1,28 +1,29 @@
 package tn.esprim.gestionfoyer.entities;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.io.Serializable;
-import java.util.Set;
+import java.util.List;
 
-@Entity
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
-
+@Entity
 public class Bloc implements Serializable {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idBloc;
+    private long idBloc;
 
     private String nomBloc;
-    private Long capaciteBloc;
 
+    private long capaciteBloc;
     @ManyToOne
     private Foyer foyer;
 
-    @OneToMany(cascade = CascadeType.ALL,mappedBy = "bloc")
-    private Set<Chambre> chambres;
+    @JsonIgnore
+    @OneToMany(mappedBy = "bloc")
+    private List<Chambre> chambres;
 }

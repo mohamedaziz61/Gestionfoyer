@@ -1,26 +1,37 @@
 package tn.esprim.gestionfoyer.entities;
 
-import jakarta.persistence.*;
-import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.io.Serializable;
-import java.util.Set;
+import java.util.Date;
+import java.util.List;
 
-@Entity
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
-
+@Entity
 public class Reservation implements Serializable {
-    @Id
-    private Long idReservation;
 
-    private String anneeUniversitaire;
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String idReservation;
+
+    private Date anneeUniversitaire;
+
     private boolean estValide;
 
-    @ManyToMany(cascade = CascadeType.ALL)
-    private Set<Etudiant> etudiants;
-}
+    @JsonIgnore
+    @ManyToOne
+    private Chambre chambre;
 
+    @JsonIgnore
+    @ManyToMany
+    private List<Etudiant> etudiants;
+}
